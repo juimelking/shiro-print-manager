@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shiro Print Calculator</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <aside class="sidebar">
+
+            <div class="logo">
+    <img src="assets/logo.png" alt="Shiro Print">
+    <p>Calculator</p>
+            </div>
+
+           
+<nav>
+    <a href="#" data-page="dashboard" class="active">Tableau de bord</a>
+    <a href="#" data-page="calculator">Calculateur</a>
+    <a href="#" data-page="products">Produits</a>
+    <a href="#" data-page="stocks">Stocks</a>
+    <a href="#" data-page="orders">Commandes</a>
+    <a href="#" data-page="documents">Factures & reçus</a>
+    <a href="#" data-page="history">Historique</a>
+    <a href="#" data-page="prices">Tarifs</a>
+</nav>
+
+
+            <div class="sidebar-footer">
+                Faites imprimer vos idées.
+            </div>
+        </aside>
+        <main class="main">
+            <header>
+                <div>
+                    <h1 id="pageTitle">Tableau de bord</h1>
+                    <p id="pageDescription">Bienvenue dans ton espace de gestion.</p>
+                </div>
+                <div class="profile">SP</div>
+            </header>
+
+            <!-- PAGE : Tableau de bord -->
+            <section id="page-dashboard" class="page active">
+                <section class="stats">
+                    <div class="stat-card">
+                        <p>Chiffre d'affaires</p>
+                        <h2 id="revenue">0 FCFA</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Bénéfices estimés</p>
+                        <h2 id="profit">0 FCFA</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Commandes</p>
+                        <h2 id="orders">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Produits</p>
+                        <h2 id="products">0</h2>
+                    </div>
+                </section>
+
+                <section class="welcome-card">
+                    <h2>Bienvenue chez Shiro Print.</h2>
+                    <p>
+                        Gère tes produits, calcule tes prix
+                        et suis la rentabilité de ton activité.
+                    </p>
+                    <button id="startButton">
+                        Commencer un calcul
+                    </button>
+                </section>
+
+                <section class="recent">
+                    <h2>Activité récente</h2>
+                    <div id="recentActivity"></div>
+                </section>
+            </section>
+
+            <!-- PAGE : Calculateur -->
+            <section id="page-calculator" class="page">
+                <h2>Calculer un prix de vente</h2>
+                <p>Renseigne les dépenses de fabrication.</p>
+
+                <form id="calculatorForm">
+                    <label>Nom du produit</label>
+                    <input id="productName" placeholder="Ex : T-shirt Miku" required>
+
+                    <h3>Dépenses</h3>
+
+                    <label>Article vierge (FCFA)</label>
+                    <input type="number" id="article" min="0" value="0">
+
+                    <label>Impression / matière (FCFA)</label>
+                    <input type="number" id="print" min="0" value="0">
+
+                    <label>Transport (FCFA)</label>
+                    <input type="number" id="transport" min="0" value="0">
+
+                    <label>Emballage (FCFA)</label>
+                    <input type="number" id="packaging" min="0" value="0">
+
+                    <label>Électricité (FCFA)</label>
+                    <input type="number" id="electricity" min="0" value="0">
+
+                    <label>Main-d'œuvre (FCFA)</label>
+                    <input type="number" id="labor" min="0" value="0">
+
+                    <label>Autres frais (FCFA)</label>
+                    <input type="number" id="other" min="0" value="0">
+
+                    <h3>Paramètres</h3>
+
+                    <label>Imprévus (%)</label>
+                    <input type="number" id="unexpected" value="5" min="0">
+
+                    <label>Marge souhaitée (%)</label>
+                    <input type="number" id="margin" value="35" min="0" max="99">
+
+                    <label>Arrondissement</label>
+                    <select id="rounding">
+                        <option value="50">50 FCFA</option>
+                        <option value="100" selected>100 FCFA</option>
+                        <option value="500">500 FCFA</option>
+                        <option value="0">Aucun</option>
+                    </select>
+
+                    <button type="submit">Calculer</button>
+                </form>
+
+                <div id="calculationResult"></div>
+            </section>
+
+            <!-- Autres pages (vides pour le moment) -->
+            <section id="page-products" class="page">
+                <p>Le catalogue de produits sera affiché ici.</p>
+            </section>
+
+            <section id="page-stocks" class="page">
+                <p>Le suivi des stocks sera affiché ici.</p>
+            </section>
+
+            <section id="page-orders" class="page">
+                <p>Les commandes clients seront affichées ici.</p>
+            </section>
+
+            <section id="page-documents" class="page">
+                <p>Les factures et reçus seront affichés ici.</p>
+            </section>
+
+            <section id="page-history" class="page">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h2>Historique des calculs</h2>
+                    <button id="clearHistoryBtn" type="button">Tout effacer</button>
+                </div>
+
+                <div id="historyList"></div>
+            </section>
+
+            <section id="page-prices" class="page">
+                <p>Les grilles tarifaires seront affichées ici.</p>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/calculator.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>

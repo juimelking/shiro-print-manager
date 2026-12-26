@@ -1,0 +1,373 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f7;
+    color: #25232b;
+}
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 240px;
+    background: #211d2b;
+    color: white;
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    margin-bottom: 40px;
+}
+
+.logo h2 {
+    color: #d8b46a;
+    font-size: 21px;
+}
+
+.logo p {
+    color: #aaa;
+    margin-top: 5px;
+}
+
+nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #c6c2ce;
+    padding: 13px;
+    border-radius: 7px;
+    transition: 0.2s;
+}
+
+nav a:hover,
+nav a.active {
+    background: #41364f;
+    color: white;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    color: #aaa;
+    font-size: 12px;
+}
+
+/* MAIN */
+
+.main {
+    flex: 1;
+    padding: 35px;
+    min-width: 0;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+header p {
+    color: #888;
+    margin-top: 8px;
+}
+
+.profile {
+    background: #41364f;
+    color: white;
+    padding: 12px;
+    border-radius: 50%;
+}
+
+/* STATISTIQUES */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px #00000008;
+}
+
+.stat-card p {
+    color: #888;
+    font-size: 14px;
+}
+
+.stat-card h2 {
+    margin-top: 15px;
+    font-size: 21px;
+}
+
+/* WELCOME */
+
+.welcome-card {
+    background: #41364f;
+    color: white;
+    padding: 35px;
+    border-radius: 14px;
+    margin-bottom: 30px;
+}
+
+.welcome-card p {
+    color: #ddd;
+    margin-top: 12px;
+    line-height: 1.6;
+}
+
+button {
+    background: #d8b46a;
+    color: #211d2b;
+    border: none;
+    padding: 13px 20px;
+    border-radius: 7px;
+    margin-top: 22px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* ACTIVITE */
+
+.recent {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.empty {
+    text-align: center;
+    padding: 35px 10px;
+    color: #888;
+}
+
+.empty small {
+    display: block;
+    margin-top: 8px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .sidebar {
+        width: 75px;
+        padding: 15px 8px;
+    }
+
+    .logo h2 {
+        font-size: 10px;
+    }
+
+    .logo p,
+    .sidebar-footer {
+        display: none;
+    }
+
+    nav a {
+        font-size: 0;
+        text-align: center;
+        padding: 14px 3px;
+    }
+
+    .main {
+        padding: 18px 12px;
+    }
+
+    header h1 {
+        font-size: 20px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}
+.logo img {
+    width: 150px;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    margin-bottom: 8px;
+}
+
+/* =================================
+   SHIRO PRINT - CALCULATEUR
+================================= */
+
+#page-calculator {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+#page-calculator > h2 {
+    font-size: 24px;
+    margin-bottom: 8px;
+    color: #25232b;
+}
+
+#page-calculator> p {
+    color: #888;
+    margin-bottom: 28px;
+}
+
+/* FORMULAIRE */
+
+#calculatorForm {
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 22px;
+    box-shadow: 0 3px 15px #00000006;
+}
+
+/* TITRES */
+
+#calculatorForm h3 {
+    grid-column: 1 / -1;
+    font-size: 16px;
+    color: #514064;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 12px;
+    margin-top: 10px;
+}
+
+/* CHAMPS */
+
+#calculatorForm label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #555;
+    margin-bottom: -12px;
+}
+
+#calculatorForm input,
+#calculatorForm select {
+    width: 100%;
+    min-width: 0;
+    padding: 13px 14px;
+    border: 1px solid #e4e1e9;
+    border-radius: 8px;
+    background: #faf9fc;
+    font-size: 14px;
+    color: #25232b;
+    outline: none;
+    transition: 0.2s;
+}
+
+#calculatorForm input:focus,
+#calculatorForm select:focus {
+    border-color: #9a7bc0;
+    background: white;
+    box-shadow: 0 0 0 3px #9a7bc020;
+}
+
+/* BOUTON */
+
+#calculatorForm button {
+    grid-column: 1 / -1;
+    width: 100%;
+    background: #41364f;
+    color: white;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+#calculatorForm button:hover {
+    background: #59476c;
+}
+
+/* RESULTATS */
+
+#calculationResult {
+    margin-top: 25px;
+    background: white;
+    padding: 28px;
+    border-radius: 14px;
+    box-shadow: 0 3px 15px #00000006;
+}
+
+#calculationResult h2 {
+    color: #41364f;
+    margin-bottom: 18px;
+}
+
+#calculationResult p {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 13px 0;
+    border-bottom: 1px solid #eee;
+    color: #666;
+    font-size: 14px;
+}
+
+#calculationResult h2:last-of-type {
+    background: #f4f0f8;
+    color: #41364f;
+    padding: 22px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+/* TELEPHONE */
+
+@media (max-width: 650px) {
+
+    #calculatorForm {
+        grid-template-columns: 1fr;
+        padding: 20px;
+        gap: 16px;
+    }
+
+    #calculatorForm h3,
+    #calculatorForm button {
+        grid-column: 1;
+    }
+
+    #calculationResult {
+        padding: 20px;
+    }
+
+    #calculationResult p {
+        font-size: 12px;
+    }
+}
+/* Système d'affichage des pages */
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
